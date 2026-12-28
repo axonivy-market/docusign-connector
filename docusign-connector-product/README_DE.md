@@ -36,16 +36,18 @@ werden. Dies kann wie folgt erfolgen:
 3. Bearbeiten Sie die erstellte Anwendung:
    - Beachten Sie den Integrationsschlüssel „ **“.**
    - Scrollen Sie zu „ **“ (Authentifizierungsanbieter auswählen)**, wählen Sie
-     „ `“ (Autorisierungscode gewähren)`, klicken Sie auf „ `“ (Geheimen
-     Schlüssel hinzufügen)` und notieren Sie sich den geheimen Schlüssel **.**
+     „ `“ (Autorisierungscode gewähren)`, klicken Sie auf „
+     `“ (Geheimen Schlüssel hinzufügen)` und notieren Sie sich den geheimen
+     Schlüssel **.**
    - Scrollen Sie zu „ **“ (Zusätzliche Einstellungen) „** “ (Zusätzliche
-     Einstellungen) und konfigurieren Sie eine „ `“ (Zusätzliche Einstellungen)
-     „Redirect URI“ (Weiterleitungs-URI) „` “ (Weiterleitungs-URI) zu Axon Ivy.
-     Die Weiterleitungs-URI muss auf die Axon
-     Ivy-Authentifizierungs-Callback-URI „ `.../oauth2/callback“ (
-     .../oauth2/callback) „` “ ( ) verweisen. Für den Axon Ivy Designer ist dies
-     normalerweise „ `“ ( ) „http://localhost:8081/oauth2/callback“
-     (http://localhost:8081/oauth2/callback) „` “ ( ).
+     Einstellungen) und konfigurieren Sie eine „
+     `“ (Zusätzliche Einstellungen) „Redirect URI“ (Weiterleitungs-URI) „` “
+     (Weiterleitungs-URI) zu Axon Ivy. Die Weiterleitungs-URI muss auf die Axon
+     Ivy-Authentifizierungs-Callback-URI „
+     `.../oauth2/callback“ ( .../oauth2/callback) „` “ ( ) verweisen. Für den
+     Axon Ivy Designer ist dies normalerweise „
+     `“ ( ) „http://localhost:8081/oauth2/callback“ (http://localhost:8081/oauth2/callback) „`
+     “ ( ).
    - Speichern Sie die geänderten Anwendungseinstellungen.\
      ![edit-app](images/application.png)
 
@@ -159,8 +161,8 @@ erforderlich:
 3. Speichern Sie den generierten privaten Schlüssel:
     1. Kopieren Sie den generierten „privaten Schlüssel” in Ihre Zwischenablage.
     2. Speichern Sie die geänderten Anwendungseinstellungen.
-    3. Erstellen Sie eine neue leere Textdatei mit dem Namen „ `“,
-       „docusign.pem“ und „` “ in Ihrem Designer-Konfigurationsverzeichnis.
+    3. Erstellen Sie eine neue leere Textdatei mit dem Namen „
+       `“, „docusign.pem“ und „` “ in Ihrem Designer-Konfigurationsverzeichnis.
     4. Fügen Sie den Inhalt Ihrer Zwischenablage in die Datei „ `docusign.pem` ”
        ein.
     5. Sie können einen anderen Speicherort für die PEM-Datei verwenden. Passen
@@ -174,8 +176,8 @@ erforderlich:
        bevorzugten Service-Benutzer aus.
     2. Kopieren Sie den API-Benutzernamen (ID) „ `“`, der auf der Seite mit den
        Benutzerdetails angegeben ist.
-    3. Setzen Sie diese in die Variable „ `” und
-       „docusignConnector.jwt.userId”`.
+    3. Setzen Sie diese in die Variable „
+       `” und „docusignConnector.jwt.userId”`.
 
 5. JWT wird automatisch für Prozesse verwendet, die vom Systembenutzer
    ausgeführt werden. Wenn Sie es allgemein verwenden möchten, setzen Sie die
