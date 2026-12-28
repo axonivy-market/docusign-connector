@@ -35,7 +35,6 @@ public class SignUtils {
 	}
 
 	public static Signer myself(ISession session) {
-		Ivy.log().info(session.getSessionUser().getName());
 		Signer me = new Signer();
 		JsonNode userInfo = com.axonivy.connector.docusign.auth.UserUriFilter.readUserInfo(session);
 		me.setName(userInfo.get("name").asString());

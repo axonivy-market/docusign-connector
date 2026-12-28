@@ -3,13 +3,14 @@ package com.axonivy.connector.docusign.test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Objects;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.axonivy.connector.docusign.auth.OAuth2Feature;
 import com.axonivy.connector.docusign.auth.OAuth2Feature.Property;
 import com.axonivy.connector.docusign.event.EnvelopeCompleted;
 
@@ -19,8 +20,7 @@ import ch.ivyteam.ivy.bpm.engine.client.ExecutionResult;
 import ch.ivyteam.ivy.bpm.engine.client.element.BpmProcess;
 import ch.ivyteam.ivy.bpm.exec.client.IvyProcessTest;
 import ch.ivyteam.ivy.environment.AppFixture;
-import ch.ivyteam.ivy.rest.client.RestClient;
-import ch.ivyteam.ivy.rest.client.RestClients;
+import ch.ivyteam.ivy.rest.client.mapper.JsonFeature;
 import ch.ivyteam.ivy.rest.client.security.CsrfHeaderFeature;
 import ch.ivyteam.ivy.scripting.objects.File;
 import ch.ivyteam.ivy.security.ISession;
@@ -33,27 +33,22 @@ import ch.ivyteam.ivy.workflow.TaskState;
 public class TestDocuSignDemo {
   private static final String SYSTEM_USER = "System user";
   @BeforeEach
-  void beforeEach(AppFixture fixture, Application app) throws Exception {
-    fixture.config("RestClients.'DocuSign (DocuSign REST API)'.Url", DocuSignServiceMock.URI);
-    var clients = RestClients.of(app);
-    var docuSign = clients.find(EnvelopeCompleted.REST_CLIENT_NAME);
-    var mockClient = mockClient(docuSign);
-    clients.set(mockClient);
-  }
-
-  private static RestClient mockClient(RestClient docuSign) throws URISyntaxException {
+  void beforeEach(AppFixture fixture) throws Exception {
     Path testKeyFile = Path.of(TestDocuSignDemo.class.getResource("testKey.pem").toURI());
-    var mockClient = docuSign.toBuilder()
-      .feature(CsrfHeaderFeature.class.getName())
-      .property(Property.INTEGRATION_KEY, "test-key")
-      .property(Property.SECRET_KEY, "not-my-secret")
-      .property(Property.JWT_USE, Boolean.FALSE.toString())
-      .property(Property.JWT_USER_ID, "test-user")
-      .property(Property.JWT_KEY_FILE, testKeyFile.toAbsolutePath().toString())
-      .property(Property.AUTH_BASE_URI, DocuSignServiceMock.URI + "/oauth")
-      .property("PATH.accountId", "placeholder")
-      .toRestClient();
-    return mockClient;
+    String prefix = "RestClients." + EnvelopeCompleted.REST_CLIENT_NAME;
+    fixture.config(prefix + ".Url", DocuSignServiceMock.URI);
+    fixture.config(prefix + ".Features", List.of(
+        JsonFeature.class.getName(),
+        OAuth2Feature.class.getName(),
+        CsrfHeaderFeature.class.getName()));
+    fixture.config(prefix + ".Properties." + Property.INTEGRATION_KEY, "test-key");
+    fixture.config(prefix + ".Properties." + Property.SECRET_KEY, "not-my-secret");
+    fixture.config(prefix + ".Properties." + Property.JWT_USE, Boolean.FALSE.toString());
+    fixture.config(prefix + ".Properties." + Property.JWT_USER_ID, "test-user");
+    fixture.config(prefix + ".Properties." + Property.JWT_KEY_FILE, testKeyFile.toAbsolutePath().toString());
+    fixture.config(prefix + ".Properties." + Property.AUTH_BASE_URI, DocuSignServiceMock.URI + "/oauth");
+    fixture.config(prefix + ".Properties.PATH.accountId", "placeholder");
+    fixture.config(prefix + ".Properties.JSON.Serialization.PROPERTY_INCLUSION", "NON_NULL");
   }
 
   @Test
