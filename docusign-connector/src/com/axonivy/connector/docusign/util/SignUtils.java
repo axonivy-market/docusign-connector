@@ -2,13 +2,18 @@ package com.axonivy.connector.docusign.util;
 
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.CALL_BACK_TASK_ID;
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.DEFAULT_ROLE_NAME;
+import static com.axonivy.connector.docusign.constant.DocuSignConstants.ENVELOPE_ID;
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.EVENT;
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.IVY_TOKEN;
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.REQUEST_IVY_TOKEN;
 import static com.axonivy.connector.docusign.constant.DocuSignConstants.SIGNING_COMPLETE;
 import static org.apache.commons.lang3.StringUtils.EMPTY;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.UUID;
+
+import org.apache.commons.lang3.StringUtils;
 
 import com.docusign.esign.model.Signer;
 
@@ -30,6 +35,7 @@ public class SignUtils {
 	}
 
 	public static Signer myself(ISession session) {
+		Ivy.log().info(session.getSessionUser().getName());
 		Signer me = new Signer();
 		JsonNode userInfo = com.axonivy.connector.docusign.auth.UserUriFilter.readUserInfo(session);
 		me.setName(userInfo.get("name").asString());
@@ -45,6 +51,20 @@ public class SignUtils {
 		signer.routingOrder("1");
 		signer.setRoleName(DEFAULT_ROLE_NAME);
 		return signer;
+	}
+
+	public static boolean isValidReturnToken(ITask signTask, String ivyToken) {
+		if (signTask == null || signTask.getCase() == null || StringUtils.isBlank(ivyToken)) {
+			return false;
+		}
+		String expectedToken = signTask.customFields().stringField(REQUEST_IVY_TOKEN).getOrDefault(EMPTY);
+		String envelopeId = signTask.getCase().customFields().stringField(ENVELOPE_ID).getOrDefault(EMPTY);
+		if (StringUtils.isAnyBlank(expectedToken, envelopeId)) {
+			return false;
+		}
+		return MessageDigest.isEqual(
+				expectedToken.getBytes(StandardCharsets.UTF_8),
+				ivyToken.getBytes(StandardCharsets.UTF_8));
 	}
 
 	public static boolean isSigningCompleted(ITask requestTask) {
